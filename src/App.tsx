@@ -1,5 +1,6 @@
 import { CaptureView } from "./components/CaptureView";
 import { HistoryView } from "./components/HistoryView";
+import { GuideView, type GuideKind } from "./components/GuideView";
 import { ReportView } from "./components/ReportView";
 import { CollectView } from "./components/CollectView";
 import { collectOverview, collectSubmit } from "./lib/collect";
@@ -116,6 +117,7 @@ export default function App() {
   const [capture, setCapture] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [guide, setGuide] = useState<GuideKind | null>(null);
   // 거점 관제를 본문 자리에 보이는가. 관제 PC로 쓰는 PC에서는 켤 때부터 이것이 첫 화면이다.
   const [collectOpen, setCollectOpen] = useState(false);
   useEffect(() => {
@@ -828,6 +830,23 @@ export default function App() {
               </ul>
             </>
           )}
+          <h2 className="mt-4 mb-2 px-1 text-xs font-semibold text-dim">안내</h2>
+          <button
+            onClick={() => setGuide("intro")}
+            title="넷엑스의 특징과 장점, 쓰는 곳을 소개하는 영상(약 2분, 자막 포함)"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-raised"
+          >
+            <span className="text-base">🎬</span>
+            <span className="flex-1">소개 영상</span>
+          </button>
+          <button
+            onClick={() => setGuide("usage")}
+            title="처음 켜기부터 거점 관제까지 차례대로 보여 주는 사용법 영상(약 5분, 자막과 차례 포함)"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-raised"
+          >
+            <span className="text-base">🎓</span>
+            <span className="flex-1">사용법 영상</span>
+          </button>
         </aside>
 
         {/* 중앙: 거점 관제(본문 자리) 또는 제안 카드 영역 */}
@@ -1130,6 +1149,7 @@ export default function App() {
         />
       )}
       {reportOpen && <ReportView onClose={() => setReportOpen(false)} />}
+      {guide && <GuideView initial={guide} onClose={() => setGuide(null)} />}
       {capture !== null && <CaptureView key={capture} initial={capture} onClose={() => setCapture(null)} />}
     </div>
   );

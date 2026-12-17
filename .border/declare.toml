@@ -84,3 +84,39 @@ where = "src/components/Word.tsx"
 [[declare]]
 what = "고침"
 where = "src/lib/backend.ts"
+
+[[declare]]
+what = "만듦"
+where = "public/guide/intro.mp4"
+
+[[declare]]
+what = "만듦"
+where = "public/guide/usage.mp4"
+
+[[declare]]
+what = "만듦"
+where = "scripts/guide/README.md"
+
+[[declare]]
+what = "만듦"
+where = "scripts/guide/intro.json"
+
+[[declare]]
+what = "만듦"
+where = "scripts/guide/usage.json"
+
+[[declare]]
+what = "만듦"
+where = "scripts/guide/narrate.py"
+
+[[declare]]
+what = "만듦"
+where = "scripts/guide/render.py"
+
+[[declare]]
+what = "만듦"
+where = "src/components/GuideView.tsx"
+
+[[declare]]
+what = "만듦"
+where = "src/lib/guide.ts"
